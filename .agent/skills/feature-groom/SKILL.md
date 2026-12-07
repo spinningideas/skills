@@ -1,6 +1,6 @@
 ---
-name: Feature Groom
-description: Groom features into detailed implementation plans with tasks, questions, and considerations for frontend/backend development
+name: "feature-groom"
+description: "Groom features into detailed implementation plans with tasks, questions, and considerations for frontend/backend development"
 ---
 
 # Feature Groom Skill
@@ -102,13 +102,36 @@ Create an ordered checklist showing the recommended sequence:
 ## Implementation Order
 
 1. **Phase 1**: [Phase Name]
-
    - [ ] Task 1.1: [Name]
    - [ ] Task 1.2: [Name]
 
 2. **Phase 2**: [Phase Name]
    - [ ] Task 2.1: [Name]
 ```
+
+### Step 7: Gather Answers/Resolve Issues
+
+Once the **Questions** section is ready for review, interactively resolve every question before implementation begins:
+
+1. Tell the user that the questions are ready to review.
+2. Ask the questions **one at a time** rather than presenting the full list for batch answering.
+3. For each question, present the available options as multiple-choice answers when the interaction mechanism supports it. Include an `Other`/free-text path so the user can provide a custom answer.
+4. Mark the recommended option when one exists and briefly explain the trade-offs.
+5. Wait for the user's answer before moving to the next question.
+6. Record the answer directly in the plan next to the corresponding question using this format:
+
+   ```markdown
+   **Answer:** Option B - [short answer summary]
+   **Answered on:** YYYY-MM-DD
+   ```
+
+7. If the user provides a custom answer, record the user's answer text faithfully and summarize it only enough to keep the plan readable.
+8. Immediately update any affected tasks, implementation details, file lists, and implementation ordering so the plan incorporates the answer before asking the next question.
+9. Repeat this loop until every question has an answer recorded next to it.
+10. If the user skips or declines a question, leave it marked as unresolved and ask whether to proceed with the recommended option or stop planning.
+11. After all questions are answered, perform a final consistency pass over the plan and tell the user that the plan is ready for implementation.
+
+Do not begin implementation while required questions remain unresolved unless the user explicitly approves proceeding with the documented recommendations.
 
 ---
 
